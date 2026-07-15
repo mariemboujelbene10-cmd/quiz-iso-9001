@@ -1,0 +1,796 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#1E3AE0;
+    --navy-soft:#3450F0;
+    --purple:#7B3FE4;
+    --pink:#E23F8E;
+    --steel:#2F8FE0;
+    --paper:#F6F6FB;
+    --paper-dark:#EAEAF5;
+    --ochre:#F0932B;
+    --ochre-light:#FDEBD3;
+    --red:#EF3E4F;
+    --red-light:#FDE1E4;
+    --green:#17B26A;
+    --green-light:#D8F5E7;
+    --ink:#1B1F23;
+    --ink-soft:#5B6169;
+    --line:#DEDFEC;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:transparent;}
+  .app{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    border-radius:14px;
+    overflow:hidden;
+    max-width:1180px;
+    margin:0 auto;
+    border:1px solid var(--line);
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;}
+  p{margin:0;}
+
+  /* ===== HEADER ===== */
+  .header{background:linear-gradient(120deg,var(--navy) 0%, var(--purple) 65%, var(--pink) 130%);color:#FFFFFF;padding:24px 32px 0;}
+  .header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:18px;}
+  .header .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9FB0CE;margin-bottom:6px;}
+  .header h1{font-weight:600;font-size:28px;letter-spacing:.01em;}
+  .header-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;}
+  .header-meta div span.label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9FB0CE;margin-bottom:3px;}
+  .header-meta input{background:transparent;border:none;border-bottom:1px dashed rgba(244,245,241,.4);color:#F4F5F1;font-family:'Inter',sans-serif;font-size:12.5px;padding:2px 0;min-width:120px;}
+  .header-meta input:focus{outline:none;border-bottom-color:var(--ochre);}
+
+  /* ===== TABS ===== */
+  .tabs{display:flex;gap:2px;padding:0 32px;}
+  .tab-btn{
+    background:transparent;border:none;color:#B9C2D8;
+    padding:12px 18px 14px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
+    cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:7px;
+  }
+  .tab-btn svg{width:15px;height:15px;flex-shrink:0;}
+  .tab-btn:hover{color:#F4F5F1;}
+  .tab-btn.active{color:#FFFFFF;}
+  .tab-btn[data-tab="overview"].active{border-bottom-color:#FFD166;}
+  .tab-btn[data-tab="guide"].active{border-bottom-color:var(--ochre);}
+  .tab-btn[data-tab="tracker"].active{border-bottom-color:#5CE0C6;}
+  .tab-btn[data-tab="dashboard"].active{border-bottom-color:var(--pink);}
+
+  .tabpanel{display:none;padding:28px 32px 34px;}
+  .tabpanel.active{display:block;}
+
+  /* ===== OVERVIEW ===== */
+  .lede{font-size:15px;line-height:1.6;color:var(--ink);max-width:760px;margin-bottom:26px;}
+  .lede strong{color:var(--navy);}
+  .btn-glossary{
+    background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border:none;
+    padding:10px 18px;border-radius:30px;font-family:'Inter',sans-serif;font-weight:700;font-size:12.5px;
+    cursor:pointer;margin-bottom:28px;box-shadow:0 6px 16px rgba(123,63,228,.25);transition:transform .15s;
+  }
+  .btn-glossary:hover{transform:translateY(-2px);}
+  .section-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;}
+  .section-title{font-size:20px;font-weight:600;color:var(--navy);margin-bottom:16px;}
+
+  .pdca{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px;}
+  .link-btn{
+    border:none;background:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:11.5px;
+    padding:0;display:inline-flex;align-items:center;gap:4px;margin-top:2px;
+  }
+  .link-btn svg{width:12px;height:12px;transition:transform .15s;}
+  .link-btn:hover svg{transform:translateX(3px);}
+  .clickable{cursor:pointer;transition:transform .15s, box-shadow .15s, border-color .15s;}
+  .clickable:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,58,224,.14);}
+  .pdca-step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative;}
+  .pdca-step::before{content:attr(data-n);position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--line);font-weight:700;}
+  .pdca-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .pdca-icon svg{width:18px;height:18px;}
+  .pdca-step:nth-child(1) .pdca-icon{background:var(--ochre-light);color:var(--ochre);}
+  .pdca-step:nth-child(2) .pdca-icon{background:#DCE4F0;color:var(--steel);}
+  .pdca-step:nth-child(3) .pdca-icon{background:var(--green-light);color:var(--green);}
+  .pdca-step:nth-child(4) .pdca-icon{background:var(--red-light);color:var(--red);}
+  .pdca-step h4{font-family:'Fraunces',serif;font-size:15.5px;font-weight:600;margin-bottom:5px;color:var(--navy);}
+  .pdca-step .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-bottom:8px;}
+  .pdca-step .maps{font-size:11px;color:var(--steel);font-weight:600;}
+
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px;}
+  .benefit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;}
+  .benefit .icon{width:30px;height:30px;border-radius:50%;background:var(--paper-dark);display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:var(--navy);}
+  .benefit .icon svg{width:16px;height:16px;}
+  .benefit h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px;font-family:'Inter',sans-serif;}
+  .benefit p{font-size:12.5px;color:var(--ink-soft);line-height:1.45;}
+
+  .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .role{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;}
+  .role .avatar{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-family:'Fraunces',serif;font-weight:600;font-size:15px;}
+  .role h4{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .role p{font-size:11px;color:var(--ink-soft);line-height:1.4;}
+
+  /* ===== GUIDE ===== */
+  .steps{counter-reset:step;margin-bottom:30px;}
+  .step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step-num{counter-increment:step;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;}
+  .step-num::before{content:counter(step);}
+  .step h4{font-size:14.5px;font-weight:600;color:var(--navy);margin-bottom:4px;font-family:'Inter',sans-serif;}
+  .step .desc{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:6px;}
+  .step .tip{font-size:12px;background:var(--ochre-light);color:#8A5A1F;padding:6px 10px;border-radius:6px;display:inline-block;}
+
+  .example-box{background:var(--navy);color:#F4F5F1;border-radius:12px;padding:22px 24px;margin-bottom:26px;}
+  .example-box .section-label{color:#9FB0CE;}
+  .example-box h3{font-size:16px;font-weight:600;margin-bottom:14px;color:#fff;}
+  .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .ex-item{background:rgba(255,255,255,.06);border-radius:8px;padding:10px 12px;}
+  .ex-item .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#9FB0CE;margin-bottom:3px;}
+  .ex-item .v{font-size:12.5px;line-height:1.4;}
+  .ex-item.full{grid-column:1/-1;}
+
+  .mistakes{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .mistake{background:var(--card);border:1px solid var(--red-light);border-left:3px solid var(--red);border-radius:8px;padding:12px 14px;}
+  .mistake .bad{font-size:12.5px;color:var(--red);font-weight:600;margin-bottom:3px;}
+  .mistake .good{font-size:12px;color:var(--ink-soft);}
+
+  /* ===== TRACKER ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;line-height:1;}
+  .stat .lbl{font-size:10.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;}
+  .stat.alert .num{color:var(--red);}
+  .stat.ok .num{color:var(--green);}
+  .stat.mid .num{color:var(--ochre);}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;}
+  select, .search-input{font-family:'Inter',sans-serif;font-size:12.5px;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);}
+  .search-input{min-width:200px;}
+  .btn-primary{background:linear-gradient(90deg,var(--navy),var(--purple));color:#fff;border:none;padding:10px 18px;border-radius:7px;font-family:'Inter',sans-serif;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(30,58,224,.22);transition:transform .15s;}
+  .btn-primary:hover{transform:translateY(-2px);}
+
+  .list{display:flex;flex-direction:column;gap:10px;}
+  .row{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:box-shadow .15s, transform .15s;}
+  .row:hover{box-shadow:0 8px 20px rgba(30,58,224,.12);transform:translateY(-2px);}
+  .row[data-prio="A"]{border-left-color:var(--red);}
+  .row[data-prio="B"]{border-left-color:var(--ochre);}
+  .row[data-prio="C"]{border-left-color:var(--green);}
+  .row-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .row-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;}
+  .badge.prio-A{background:var(--red-light);color:var(--red);}
+  .badge.prio-B{background:var(--ochre-light);color:#8A5A1F;}
+  .badge.prio-C{background:var(--green-light);color:var(--green);}
+  .badge.st{background:var(--paper-dark);color:var(--ink-soft);}
+  .badge.st.overdue{background:var(--red-light);color:var(--red);}
+  .row-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+  .row-actions{font-size:12.5px;color:var(--ink-soft);line-height:1.4;margin-bottom:10px;}
+  .row-bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .row-meta{font-size:11.5px;color:var(--ink-soft);}
+  .progress-wrap{flex:1;min-width:100px;max-width:180px;background:var(--paper-dark);border-radius:5px;height:6px;overflow:hidden;}
+  .progress-bar{background:var(--steel);height:100%;}
+  .empty-state{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:13px;border:1.5px dashed var(--line);border-radius:10px;}
+
+  /* ===== DASHBOARD ===== */
+  .dash-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-bottom:20px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+  .panel h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em;}
+  .donut-wrap{display:flex;align-items:center;gap:22px;}
+  .donut{width:130px;height:130px;border-radius:50%;flex-shrink:0;}
+  .legend{display:flex;flex-direction:column;gap:8px;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12.5px;}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;}
+  .bar-track{background:var(--paper-dark);border-radius:5px;height:9px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:5px;}
+  .overdue-list{display:flex;flex-direction:column;gap:8px;}
+  .overdue-item{display:flex;justify-content:space-between;align-items:center;background:var(--red-light);border-radius:7px;padding:9px 12px;font-size:12.5px;}
+  .overdue-item .name{font-weight:600;color:var(--red);}
+  .overdue-item .days{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);}
+
+  /* ===== MODAL ===== */
+  .overlay{position:fixed;inset:0;background:rgba(20,26,35,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:50;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--card);border-radius:12px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+  .modal-head{background:var(--navy);color:#fff;padding:18px 26px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center;}
+  .modal-head h2{font-size:18px;font-weight:600;}
+  .modal-close{background:none;border:none;color:#F4F5F1;font-size:20px;cursor:pointer;line-height:1;}
+  .modal-body{padding:22px 26px;max-height:65vh;overflow-y:auto;}
+  .field{margin-bottom:15px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+  .field .help{font-size:11px;color:var(--ink-soft);margin-bottom:5px;line-height:1.35;}
+  .field input, .field select, .field textarea{width:100%;font-family:'Inter',sans-serif;font-size:13px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);}
+  .field textarea{resize:vertical;min-height:52px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .modal-foot{padding:16px 26px 22px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);}
+  .btn-secondary{background:transparent;border:1px solid var(--line);color:var(--ink-soft);padding:9px 16px;border-radius:7px;font-size:13px;cursor:pointer;}
+  .btn-danger{color:var(--red);background:var(--red-light);padding:9px 16px;border-radius:7px;font-size:13px;cursor:pointer;border:none;}
+
+  .foot-note{padding:12px 32px 20px;font-size:11px;color:var(--ink-soft);border-top:1px solid var(--line);}
+
+  .info-content p{font-size:13.5px;line-height:1.6;color:var(--ink);margin-bottom:12px;}
+  .info-content ul{margin:0 0 12px;padding-left:18px;}
+  .info-content li{font-size:13px;line-height:1.55;color:var(--ink-soft);margin-bottom:5px;}
+  .info-content .example{background:var(--paper-dark);border-left:3px solid var(--purple);border-radius:8px;padding:12px 14px;font-size:12.5px;color:var(--ink-soft);margin-top:8px;}
+  .info-content .example b{color:var(--navy);}
+  .glossary-list{display:flex;flex-direction:column;gap:10px;}
+  .glossary-row{border-bottom:1px solid var(--line);padding-bottom:10px;}
+  .glossary-row:last-child{border-bottom:none;}
+  .glossary-row .term{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;}
+  .glossary-row .def{font-size:12.5px;color:var(--ink-soft);line-height:1.45;}
+
+  @media (max-width:900px){
+    .pdca,.benefits,.roles,.mistakes,.dash-grid{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .pdca,.benefits,.roles,.mistakes,.stats,.dash-grid{grid-template-columns:1fr;}
+    .header,.tabs,.tabpanel,.foot-note{padding-left:18px;padding-right:18px;}
+    .field-row{grid-template-columns:1fr;}
+    .tabs{overflow-x:auto;}
+  }
+</style>
+
+<div class="app" id="app">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="eyebrow">ISO 9001 · Amélioration continue</div>
+        <h1>Plan d'Action</h1>
+      </div>
+      <div class="header-meta">
+        <div><span class="label">Indice</span><input id="meta-ind" value="00" /></div>
+        <div><span class="label">Pilote(s)</span><input id="meta-pilote" placeholder="Nom" /></div>
+        <div><span class="label">Dernière MàJ</span><input id="meta-date" type="date" /></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Vue d'ensemble</button>
+      <button class="tab-btn" data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8 8h8M8 12h5"/></svg>Guide pratique</button>
+      <button class="tab-btn" data-tab="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M9 4v18"/></svg>Suivi des actions</button>
+      <button class="tab-btn" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>Tableau de bord</button>
+    </div>
+  </div>
+
+  <!-- ===== TAB 1 : OVERVIEW ===== -->
+  <div class="tabpanel active" id="panel-overview">
+    <p class="lede">Le <strong>plan d'action</strong> est l'outil central de l'amélioration continue en ISO 9001. Il transforme un problème détecté — non-conformité, réclamation, risque — en solution durable, tracée et vérifiée. Il répond directement aux exigences des articles <strong>10.2</strong> (non-conformité et action corrective) et <strong>6.1</strong> (actions face aux risques et opportunités) de la norme.</p>
+    <button class="btn-glossary" id="btn-glossary">📖 Ouvrir le glossaire des termes</button>
+
+    <div class="section-label">Le cycle PDCA</div>
+    <div class="section-title">Comment le plan d'action suit la roue de Deming</div>
+    <div class="pdca">
+      <div class="pdca-step clickable" data-n="1" data-info="pdca-plan">
+        <div class="pdca-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h4>Planifier</h4>
+        <div class="desc">On identifie le problème et sa cause, puis on décide de l'action à mener.</div>
+        <div class="maps">→ Constat, Causes, Actions</div>
+        <button class="link-btn" style="color:var(--ochre);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="pdca-step clickable" data-n="2" data-info="pdca-do">
+        <div class="pdca-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h4>Faire</h4>
+        <div class="desc">Le responsable met en œuvre l'action dans le délai fixé.</div>
+        <div class="maps">→ Responsable, Délai, Avancement</div>
+        <button class="link-btn" style="color:var(--steel);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="pdca-step clickable" data-n="3" data-info="pdca-check">
+        <div class="pdca-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h4>Vérifier</h4>
+        <div class="desc">On contrôle que l'action a bien été réalisée, avec une preuve concrète.</div>
+        <div class="maps">→ Éléments de contrôle</div>
+        <button class="link-btn" style="color:var(--green);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="pdca-step clickable" data-n="4" data-info="pdca-act">
+        <div class="pdca-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h4>Ajuster</h4>
+        <div class="desc">Après 2 mois, on vérifie que le problème ne revient pas et on capitalise.</div>
+        <div class="maps">→ Efficacité, Observation</div>
+        <button class="link-btn" style="color:var(--red);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="section-label">Pourquoi ça compte</div>
+    <div class="section-title">Ce que le plan d'action apporte à l'équipe</div>
+    <div class="benefits">
+      <div class="benefit clickable" data-info="benefit-conformite">
+        <div class="icon" style="background:var(--paper-dark);color:var(--navy);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Conformité</h4>
+        <p>Répond aux exigences ISO 9001 et prépare sereinement les audits.</p>
+        <button class="link-btn" style="color:var(--navy);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="benefit clickable" data-info="benefit-amelioration">
+        <div class="icon" style="background:var(--green-light);color:var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-6 4 3 5-8"/></svg></div>
+        <h4>Amélioration continue</h4>
+        <p>Chaque problème traité devient un progrès mesurable et durable.</p>
+        <button class="link-btn" style="color:var(--green);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="benefit clickable" data-info="benefit-tracabilite">
+        <div class="icon" style="background:#EAE2FB;color:var(--purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v4"/></svg></div>
+        <h4>Traçabilité</h4>
+        <p>Chaque décision, chaque preuve reste consultable dans le temps.</p>
+        <button class="link-btn" style="color:var(--purple);">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="section-label">Qui fait quoi</div>
+    <div class="section-title">Les rôles autour du plan d'action</div>
+    <div class="roles">
+      <div class="role clickable" data-info="role-pilote"><div class="avatar" style="background:var(--navy);">P</div><h4>Pilote qualité</h4><p>Anime le plan, relance les échéances.</p></div>
+      <div class="role clickable" data-info="role-responsable"><div class="avatar" style="background:var(--steel);">R</div><h4>Responsable d'action</h4><p>Réalise l'action dans le délai fixé.</p></div>
+      <div class="role clickable" data-info="role-direction"><div class="avatar" style="background:var(--purple);">D</div><h4>Direction</h4><p>Arbitre les priorités et les moyens.</p></div>
+      <div class="role clickable" data-info="role-auditeur"><div class="avatar" style="background:var(--pink);">A</div><h4>Auditeur</h4><p>Vérifie la mise en œuvre et l'efficacité.</p></div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2 : GUIDE ===== -->
+  <div class="tabpanel" id="panel-guide">
+    <p class="lede">Voici comment renseigner une action <strong>du constat jusqu'à sa clôture</strong>, avec un exemple concret à chaque étape.</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-num"></div><div><h4>Identifier l'origine</h4><div class="desc">D'où vient le signal : audit interne, réclamation client, revue de direction, indicateur qui dérive.</div><span class="tip">Astuce : notez toujours la source, elle aide à prioriser.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-1">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="step"><div class="step-num"></div><div><h4>Décrire le constat</h4><div class="desc">Le fait observé, sans interprétation. « Les fiches de non-conformité ne sont pas archivées » — pas « le service est désorganisé ».</div><span class="tip">Astuce : un bon constat est vérifiable par quelqu'un d'autre.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-2">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="step"><div class="step-num"></div><div><h4>Chercher la cause racine</h4><div class="desc">Demandez « pourquoi » plusieurs fois jusqu'à la cause profonde, pas le symptôme.</div><span class="tip">Astuce : la méthode des 5 Pourquoi évite de traiter que la surface.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-3">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="step"><div class="step-num"></div><div><h4>Définir l'action et sa priorité</h4><div class="desc">Une action concrète et réalisable. Priorité A si le risque est critique, B si important, C si mineur.</div><span class="tip">Astuce : une action vague ne se contrôle pas.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-4">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="step"><div class="step-num"></div><div><h4>Assigner un responsable et un délai</h4><div class="desc">Une seule personne pilote, avec une date limite réaliste.</div><span class="tip">Astuce : « l'équipe » n'est jamais responsable — une personne l'est.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-5">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="step"><div class="step-num"></div><div><h4>Suivre puis vérifier l'efficacité</h4><div class="desc">On met à jour l'avancement, on collecte une preuve (élément de contrôle), puis environ 2 mois après on vérifie que le problème ne revient pas.</div><span class="tip">Astuce : sans vérification d'efficacité, l'action n'est pas vraiment close.</span><br><button class="link-btn" style="color:var(--steel);margin-top:8px;" data-info="guide-6">Voir un exemple <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+
+    <div class="example-box">
+      <div class="section-label">Exemple concret</div>
+      <h3>Une action correctement renseignée, de bout en bout</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><div class="k">Origine</div><div class="v">Audit interne</div></div>
+        <div class="ex-item"><div class="k">Priorité</div><div class="v">B — Important</div></div>
+        <div class="ex-item full"><div class="k">Constat</div><div class="v">Les fiches de non-conformité ne sont pas systématiquement archivées après clôture.</div></div>
+        <div class="ex-item full"><div class="k">Cause racine</div><div class="v">Aucune procédure ne précise qui archive, où, et sous quel délai.</div></div>
+        <div class="ex-item full"><div class="k">Action</div><div class="v">Rédiger une procédure d'archivage et former les responsables qualité concernés.</div></div>
+        <div class="ex-item"><div class="k">Responsable</div><div class="v">C. Bendaly</div></div>
+        <div class="ex-item"><div class="k">Délai</div><div class="v">30/09/2026</div></div>
+        <div class="ex-item full"><div class="k">Élément de contrôle</div><div class="v">Procédure signée et disponible sur le serveur qualité.</div></div>
+        <div class="ex-item full"><div class="k">Efficacité (2 mois)</div><div class="v">Vérifié le 30/11 : 100% des fiches archivées conformément à la procédure.</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">À éviter</div>
+    <div class="section-title">Les erreurs les plus fréquentes</div>
+    <div class="mistakes">
+      <div class="mistake"><div class="bad">✗ Confondre constat et cause</div><div class="good">« Manque de rigueur » est une opinion, pas une cause exploitable.</div></div>
+      <div class="mistake"><div class="bad">✗ Action trop vague</div><div class="good">« Sensibiliser l'équipe » ne se contrôle pas — préférez une action mesurable.</div></div>
+      <div class="mistake"><div class="bad">✗ Pas de vérification d'efficacité</div><div class="good">Clôturer dès que l'action est faite, sans vérifier que le problème ne revient pas.</div></div>
+      <div class="mistake"><div class="bad">✗ Responsable collectif</div><div class="good">« Le service » n'est pas responsable — une personne nommée doit l'être.</div></div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3 : TRACKER ===== -->
+  <div class="tabpanel" id="panel-tracker">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <div class="filters">
+        <input class="search-input" id="search" placeholder="Rechercher un constat, une action…" />
+        <select id="filter-priorite">
+          <option value="">Toutes priorités</option>
+          <option value="A">Priorité A</option>
+          <option value="B">Priorité B</option>
+          <option value="C">Priorité C</option>
+        </select>
+        <select id="filter-statut">
+          <option value="">Tous statuts</option>
+          <option value="A faire">À faire</option>
+          <option value="En cours">En cours</option>
+          <option value="Termine">Terminé</option>
+          <option value="Efficacite verifiee">Efficacité vérifiée</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btn-new">+ Nouvelle action</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- ===== TAB 4 : DASHBOARD ===== -->
+  <div class="tabpanel" id="panel-dashboard">
+    <div class="stats" id="dash-stats"></div>
+    <div class="dash-grid">
+      <div class="panel">
+        <h4>Répartition par statut</h4>
+        <div class="donut-wrap">
+          <div class="donut" id="donut"></div>
+          <div class="legend" id="donut-legend"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Répartition par priorité</h4>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Actions en retard</h4>
+      <div class="overdue-list" id="overdue-list"></div>
+    </div>
+  </div>
+
+  <div class="foot-note">Données partagées avec toute l'équipe — visibles et modifiables par chaque personne qui ouvre cette application.</div>
+</div>
+
+<div class="overlay" id="info-overlay">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-head" id="info-modal-head">
+      <h2 id="info-modal-title">Titre</h2>
+      <button class="modal-close" id="info-modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="info-modal-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">Nouvelle action</h2>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label>Date</label><input type="date" id="f-date" /></div>
+        <div class="field"><label>Origine</label><input type="text" id="f-origine" placeholder="Ex : Audit interne" /></div>
+      </div>
+      <div class="field"><label>Constat</label><div class="help">Le problème observé, en une phrase factuelle.</div><textarea id="f-constat" placeholder="Ex : Les fiches de non-conformité ne sont pas archivées."></textarea></div>
+      <div class="field"><label>Causes / Pourquoi ?</label><div class="help">La cause racine, pas le symptôme.</div><textarea id="f-causes" placeholder="Ex : Absence de procédure d'archivage."></textarea></div>
+      <div class="field"><label>Actions</label><div class="help">Ce qui va être fait, de façon concrète et mesurable.</div><textarea id="f-actions" placeholder="Ex : Rédiger et diffuser une procédure d'archivage."></textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Priorité</label><select id="f-priorite"><option value="A">A — Critique</option><option value="B" selected>B — Important</option><option value="C">C — Mineur</option></select></div>
+        <div class="field"><label>Responsable</label><input type="text" id="f-responsable" placeholder="Nom" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Délai</label><input type="date" id="f-delai" /></div>
+        <div class="field"><label>Statut</label><select id="f-statut"><option value="A faire">À faire</option><option value="En cours">En cours</option><option value="Termine">Terminé</option><option value="Efficacite verifiee">Efficacité vérifiée</option></select></div>
+      </div>
+      <div class="field"><label>Avancement (%)</label><input type="range" id="f-avancement" min="0" max="100" step="5" value="0" /><div class="mono" id="f-avancement-val" style="font-size:11px;color:var(--ink-soft);text-align:right;">0%</div></div>
+      <div class="field"><label>Éléments de contrôle</label><div class="help">La preuve tangible que l'action a été réalisée.</div><input type="text" id="f-controle" placeholder="Ex : Procédure signée, disponible sur le serveur qualité" /></div>
+      <div class="field"><label>Efficacité (2 mois)</label><input type="text" id="f-efficacite" placeholder="Ex : Vérifié le 15/09 — aucune récidive" /></div>
+      <div class="field"><label>Observation</label><textarea id="f-observation" placeholder="Remarques complémentaires"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-danger" id="btn-delete" style="display:none;">Supprimer</button>
+      <div style="display:flex;gap:10px;margin-left:auto;">
+        <button class="btn-secondary" id="btn-cancel">Annuler</button>
+        <button class="btn-primary" id="btn-save">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const STATUT_LABEL = {'A faire':'À faire','En cours':'En cours','Termine':'Terminé','Efficacite verifiee':'Efficacité vérifiée'};
+  const STATUT_COLOR = {'A faire':'#8a8f78','En cours':'#4A6FA5','Termine':'#3F6B4F','Efficacite verifiee':'#B8792A'};
+  const PRIO_COLOR = {A:'#9B2C2C', B:'#B8792A', C:'#3F6B4F'};
+
+  let actions = [];
+  let editingId = null;
+  let filterPriorite='', filterStatut='', searchTerm='';
+
+  const $ = (id)=>document.getElementById(id);
+  const todayISO = ()=> new Date().toISOString().slice(0,10);
+  const fmtDate = (d)=>{ if(!d) return '—'; const p=d.split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : d; };
+  const isOverdue = (a)=> a.delai && a.statut!=='Termine' && a.statut!=='Efficacite verifiee' && a.delai<todayISO();
+  const escapeHtml = (s)=> (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const INFO_CONTENT = {
+    'pdca-plan': {title:'Planifier', color:'var(--ochre)', html:`
+      <p>C'est l'étape où l'on comprend le problème avant d'agir. On décrit le <b>constat</b>, on remonte à la <b>cause racine</b>, puis on choisit une <b>action</b> précise.</p>
+      <ul>
+        <li>Un constat factuel, vérifiable par un tiers</li>
+        <li>Une cause racine, pas un symptôme</li>
+        <li>Une action mesurable, pas une intention vague</li>
+      </ul>
+      <div class="example"><b>Exemple :</b> Constat : fiches non archivées → Cause : pas de procédure → Action : rédiger une procédure d'archivage.</div>
+    `},
+    'pdca-do': {title:'Faire', color:'var(--steel)', html:`
+      <p>L'action planifiée est mise en œuvre concrètement, sous la responsabilité d'une personne identifiée et dans le délai fixé.</p>
+      <ul>
+        <li>Un responsable unique et nommé</li>
+        <li>Un délai réaliste, pas symbolique</li>
+        <li>Un avancement mis à jour régulièrement</li>
+      </ul>
+      <div class="example"><b>Exemple :</b> C. Bendaly rédige la procédure d'archivage, avancement suivi chaque semaine jusqu'au 30/09.</div>
+    `},
+    'pdca-check': {title:'Vérifier', color:'var(--green)', html:`
+      <p>On contrôle que l'action a réellement été réalisée, avec une preuve tangible — pas seulement une déclaration.</p>
+      <ul>
+        <li>Un document, un enregistrement ou un indicateur comme preuve</li>
+        <li>Une vérification faite par quelqu'un d'autre que le responsable si possible</li>
+      </ul>
+      <div class="example"><b>Exemple :</b> Élément de contrôle : procédure signée, disponible sur le serveur qualité.</div>
+    `},
+    'pdca-act': {title:'Ajuster', color:'var(--red)', html:`
+      <p>Environ deux mois après la mise en œuvre, on vérifie que le problème ne s'est pas reproduit. C'est ce qui distingue une action vraiment efficace d'une action juste « faite ».</p>
+      <ul>
+        <li>Un contrôle après un délai suffisant</li>
+        <li>Une capitalisation : que retient-on pour la suite ?</li>
+      </ul>
+      <div class="example"><b>Exemple :</b> Efficacité vérifiée le 30/11 : 100% des fiches archivées conformément à la procédure.</div>
+    `},
+    'benefit-conformite': {title:'Conformité', color:'var(--navy)', html:`
+      <p>Un plan d'action à jour est la première chose qu'un auditeur ISO 9001 regarde. Il démontre que l'organisation détecte ses problèmes et les traite réellement.</p>
+      <ul>
+        <li>Répond aux articles 10.2 et 6.1 de la norme</li>
+        <li>Évite les non-conformités répétées lors des audits</li>
+        <li>Rassure les clients et les partenaires</li>
+      </ul>
+    `},
+    'benefit-amelioration': {title:'Amélioration continue', color:'var(--green)', html:`
+      <p>Chaque action correctement close est un progrès qui reste acquis. C'est la logique même de la roue de Deming (PDCA) : on ne revient jamais en arrière.</p>
+      <ul>
+        <li>Les causes racines traitées ne reviennent pas</li>
+        <li>Les bonnes pratiques se diffusent à d'autres équipes</li>
+      </ul>
+    `},
+    'benefit-tracabilite': {title:'Traçabilité', color:'var(--purple)', html:`
+      <p>Chaque décision — pourquoi cette priorité, qui a décidé quoi, quelle preuve — reste consultable, même des mois après.</p>
+      <ul>
+        <li>Utile en cas de nouvel audit ou de nouvelle réclamation similaire</li>
+        <li>Permet de mesurer les délais moyens de traitement</li>
+      </ul>
+    `},
+    'role-pilote': {title:'Pilote qualité', color:'var(--navy)', html:`
+      <p>La personne qui anime le plan d'action au quotidien.</p>
+      <ul>
+        <li>Ouvre les actions et vérifie qu'elles sont bien renseignées</li>
+        <li>Relance les responsables avant l'échéance</li>
+        <li>Prépare le tableau de bord pour la revue de direction</li>
+      </ul>
+    `},
+    'role-responsable': {title:"Responsable d'action", color:'var(--steel)', html:`
+      <p>La personne qui réalise concrètement l'action, du début à la preuve finale.</p>
+      <ul>
+        <li>Met en œuvre l'action dans le délai fixé</li>
+        <li>Met à jour l'avancement</li>
+        <li>Fournit l'élément de contrôle une fois l'action terminée</li>
+      </ul>
+    `},
+    'role-direction': {title:'Direction', color:'var(--purple)', html:`
+      <p>Arbitre les priorités quand les ressources sont limitées.</p>
+      <ul>
+        <li>Valide les priorités A (critiques)</li>
+        <li>Alloue le temps et le budget nécessaires</li>
+        <li>Suit les indicateurs lors des revues de direction</li>
+      </ul>
+    `},
+    'role-auditeur': {title:'Auditeur', color:'var(--pink)', html:`
+      <p>Vérifie, en interne ou lors d'un audit externe, que le plan d'action est vivant et efficace.</p>
+      <ul>
+        <li>Contrôle que les preuves existent réellement</li>
+        <li>Vérifie que l'efficacité a bien été contrôlée après coup</li>
+        <li>Signale les actions restées sans suite</li>
+      </ul>
+    `},
+    'guide-1': {title:"Exemple — Identifier l'origine", color:'var(--steel)', html:`<div class="example"><b>Origine :</b> Audit interne du 03/07/2026, écart n°4 du rapport d'audit.</div>`},
+    'guide-2': {title:'Exemple — Décrire le constat', color:'var(--steel)', html:`<div class="example"><b>Constat :</b> Sur 12 fiches de non-conformité ouvertes en 2026, 5 n'ont pas été archivées après clôture.</div>`},
+    'guide-3': {title:'Exemple — Chercher la cause racine', color:'var(--steel)', html:`<div class="example"><b>Pourquoi 1 :</b> Les fiches ne sont pas archivées → <b>Pourquoi 2 :</b> Personne n'est chargé de le faire → <b>Pourquoi 3 :</b> Aucune procédure ne le précise. <br><b>Cause racine :</b> absence de procédure d'archivage.</div>`},
+    'guide-4': {title:'Exemple — Action et priorité', color:'var(--steel)', html:`<div class="example"><b>Action :</b> Rédiger une procédure d'archivage et former les responsables qualité. <b>Priorité :</b> B — Important (pas bloquant, mais impacte la traçabilité).</div>`},
+    'guide-5': {title:'Exemple — Responsable et délai', color:'var(--steel)', html:`<div class="example"><b>Responsable :</b> C. Bendaly. <b>Délai :</b> 30/09/2026 — un mois et demi, réaliste pour rédiger et diffuser une procédure.</div>`},
+    'guide-6': {title:'Exemple — Suivi et efficacité', color:'var(--steel)', html:`<div class="example"><b>Avancement :</b> mis à jour chaque semaine (0% → 100%). <b>Élément de contrôle :</b> procédure signée. <b>Efficacité (30/11) :</b> 100% des fiches archivées, aucune récidive.</div>`},
+    'glossary': {title:'Glossaire des termes', color:'var(--purple)', html:`
+      <div class="glossary-list">
+        <div class="glossary-row"><div class="term">Origine</div><div class="def">D'où vient l'action : audit interne, réclamation client, revue de direction, indicateur.</div></div>
+        <div class="glossary-row"><div class="term">Constat</div><div class="def">Le problème observé — un fait, pas une opinion.</div></div>
+        <div class="glossary-row"><div class="term">Causes / Pourquoi ?</div><div class="def">La cause racine, trouvée avec la méthode des 5 Pourquoi.</div></div>
+        <div class="glossary-row"><div class="term">Actions</div><div class="def">Ce qui va être fait concrètement pour corriger ou prévenir le problème.</div></div>
+        <div class="glossary-row"><div class="term">Priorité A/B/C</div><div class="def">A = critique et urgent. B = important. C = mineur, peut attendre.</div></div>
+        <div class="glossary-row"><div class="term">Responsable</div><div class="def">La personne qui pilote et rend compte de l'action.</div></div>
+        <div class="glossary-row"><div class="term">Délai</div><div class="def">La date limite pour réaliser l'action.</div></div>
+        <div class="glossary-row"><div class="term">Avancement</div><div class="def">Le pourcentage de réalisation, mis à jour au fil du temps.</div></div>
+        <div class="glossary-row"><div class="term">Statut</div><div class="def">À faire, en cours, terminée, ou efficacité vérifiée.</div></div>
+        <div class="glossary-row"><div class="term">Éléments de contrôle</div><div class="def">La preuve tangible que l'action a été réalisée.</div></div>
+        <div class="glossary-row"><div class="term">Efficacité (2 mois)</div><div class="def">Vérification, après coup, que le problème ne s'est pas reproduit.</div></div>
+        <div class="glossary-row"><div class="term">Observation</div><div class="def">Toute remarque complémentaire utile au suivi.</div></div>
+      </div>
+    `},
+  };
+
+  function openInfoModal(key){
+    const c = INFO_CONTENT[key];
+    if(!c) return;
+    $('info-modal-title').textContent = c.title;
+    $('info-modal-head').style.background = c.color.startsWith('var') ? `linear-gradient(120deg, ${c.color}, var(--purple))` : c.color;
+    $('info-modal-body').innerHTML = `<div class="info-content">${c.html}</div>`;
+    $('info-overlay').classList.add('open');
+  }
+  $('info-modal-close').addEventListener('click', ()=> $('info-overlay').classList.remove('open'));
+  $('info-overlay').addEventListener('click', e=>{ if(e.target.id==='info-overlay') $('info-overlay').classList.remove('open'); });
+  document.addEventListener('click', (e)=>{
+    const el = e.target.closest('[data-info]');
+    if(el){ e.stopPropagation(); openInfoModal(el.dataset.info); }
+  });
+  $('btn-glossary').addEventListener('click', ()=> openInfoModal('glossary'));
+
+  // ---- Tabs ----
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-'+btn.dataset.tab).classList.add('active');
+      if(btn.dataset.tab==='dashboard') renderDashboard();
+    });
+  });
+
+  // ---- Storage ----
+  async function loadAll(){
+    try{
+      const idx = await window.storage.get('action-ids', true);
+      const ids = idx ? JSON.parse(idx.value) : [];
+      const loaded = [];
+      for(const id of ids){
+        try{ const r = await window.storage.get('action:'+id, true); if(r) loaded.push(JSON.parse(r.value)); }catch(e){}
+      }
+      loaded.sort((a,b)=> (a.delai||'9999').localeCompare(b.delai||'9999'));
+      actions = loaded;
+    }catch(e){ actions = []; }
+    try{
+      const meta = await window.storage.get('meta', true);
+      if(meta){ const m=JSON.parse(meta.value); $('meta-ind').value=m.ind||'00'; $('meta-pilote').value=m.pilote||''; $('meta-date').value=m.date||''; }
+    }catch(e){}
+    renderTracker();
+  }
+  async function saveIndex(){ await window.storage.set('action-ids', JSON.stringify(actions.map(a=>a.id)), true); }
+  async function saveAction(a){ await window.storage.set('action:'+a.id, JSON.stringify(a), true); }
+  async function deleteAction(id){ try{ await window.storage.delete('action:'+id, true); }catch(e){} }
+  async function saveMeta(){ try{ await window.storage.set('meta', JSON.stringify({ind:$('meta-ind').value,pilote:$('meta-pilote').value,date:$('meta-date').value}), true); }catch(e){} }
+  ['meta-ind','meta-pilote','meta-date'].forEach(id=> $(id).addEventListener('change', saveMeta));
+
+  function nextNumero(){ let max=0; actions.forEach(a=>{const n=parseInt(a.numero,10); if(!isNaN(n)&&n>max) max=n;}); return String(max+1).padStart(3,'0'); }
+
+  // ---- Tracker rendering ----
+  function renderStatsInto(elId, list){
+    const total=list.length;
+    const enCours=list.filter(a=>a.statut==='En cours').length;
+    const enRetard=list.filter(isOverdue).length;
+    const termine=list.filter(a=>a.statut==='Termine'||a.statut==='Efficacite verifiee').length;
+    $(elId).innerHTML = `
+      <div class="stat"><div class="num mono">${total}</div><div class="lbl">Actions au total</div></div>
+      <div class="stat mid"><div class="num mono">${enCours}</div><div class="lbl">En cours</div></div>
+      <div class="stat alert"><div class="num mono">${enRetard}</div><div class="lbl">En retard</div></div>
+      <div class="stat ok"><div class="num mono">${termine}</div><div class="lbl">Terminées</div></div>`;
+  }
+
+  function rowHtml(a){
+    const overdue = isOverdue(a);
+    return `<div class="row" data-id="${a.id}" data-prio="${a.priorite}">
+      <div class="row-top">
+        <span class="row-num mono">N° ${escapeHtml(a.numero||'—')}</span>
+        <span class="badge prio-${a.priorite}">Priorité ${a.priorite}</span>
+        <span class="badge st ${overdue?'overdue':''}">${overdue?'⚠ En retard · ':''}${STATUT_LABEL[a.statut]||a.statut}</span>
+      </div>
+      <div class="row-title">${escapeHtml(a.constat||'(sans titre)')}</div>
+      <div class="row-actions">${escapeHtml(a.actions||'')}</div>
+      <div class="row-bottom">
+        <span class="row-meta">${escapeHtml(a.responsable||'Non assigné')} · Délai ${fmtDate(a.delai)}</span>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${a.avancement||0}%;"></div></div>
+        <span class="row-meta mono">${a.avancement||0}%</span>
+      </div>
+    </div>`;
+  }
+
+  function renderTracker(){
+    renderStatsInto('stats', actions);
+    let list = actions.filter(a=>{
+      if(filterPriorite && a.priorite!==filterPriorite) return false;
+      if(filterStatut && a.statut!==filterStatut) return false;
+      if(searchTerm){
+        const hay=(a.constat+' '+a.actions+' '+a.causes+' '+a.responsable).toLowerCase();
+        if(!hay.includes(searchTerm.toLowerCase())) return false;
+      }
+      return true;
+    });
+    $('list').innerHTML = list.length ? list.map(rowHtml).join('') : '<div class="empty-state">Aucune action pour ces filtres. Cliquez sur « + Nouvelle action » pour en créer une.</div>';
+    document.querySelectorAll('.row').forEach(el=> el.addEventListener('click', ()=> openModal(el.dataset.id)));
+  }
+
+  $('search').addEventListener('input', e=>{ searchTerm=e.target.value; renderTracker(); });
+  $('filter-priorite').addEventListener('change', e=>{ filterPriorite=e.target.value; renderTracker(); });
+  $('filter-statut').addEventListener('change', e=>{ filterStatut=e.target.value; renderTracker(); });
+
+  // ---- Modal ----
+  $('btn-new').addEventListener('click', ()=> openModal(null));
+  $('modal-close').addEventListener('click', closeModal);
+  $('btn-cancel').addEventListener('click', closeModal);
+  $('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeModal(); });
+  $('f-avancement').addEventListener('input', e=> $('f-avancement-val').textContent = e.target.value+'%');
+
+  function openModal(id){
+    editingId = id || null;
+    const a = id ? actions.find(x=>x.id===id) : null;
+    $('modal-title').textContent = a ? "Modifier l'action N° "+(a.numero||'') : 'Nouvelle action';
+    $('f-date').value = a ? (a.date||'') : todayISO();
+    $('f-origine').value = a ? (a.origine||'') : '';
+    $('f-constat').value = a ? (a.constat||'') : '';
+    $('f-causes').value = a ? (a.causes||'') : '';
+    $('f-actions').value = a ? (a.actions||'') : '';
+    $('f-priorite').value = a ? (a.priorite||'B') : 'B';
+    $('f-responsable').value = a ? (a.responsable||'') : '';
+    $('f-delai').value = a ? (a.delai||'') : '';
+    $('f-statut').value = a ? (a.statut||'A faire') : 'A faire';
+    $('f-avancement').value = a ? (a.avancement||0) : 0;
+    $('f-avancement-val').textContent = (a?(a.avancement||0):0)+'%';
+    $('f-controle').value = a ? (a.controle||'') : '';
+    $('f-efficacite').value = a ? (a.efficacite||'') : '';
+    $('f-observation').value = a ? (a.observation||'') : '';
+    $('btn-delete').style.display = a ? 'inline-block' : 'none';
+    $('overlay').classList.add('open');
+  }
+  function closeModal(){ $('overlay').classList.remove('open'); editingId=null; }
+
+  $('btn-save').addEventListener('click', async ()=>{
+    const a = editingId ? actions.find(x=>x.id===editingId) : {id:'a'+Date.now()+Math.random().toString(36).slice(2,7), numero: nextNumero()};
+    a.date=$('f-date').value; a.origine=$('f-origine').value.trim(); a.constat=$('f-constat').value.trim();
+    a.causes=$('f-causes').value.trim(); a.actions=$('f-actions').value.trim(); a.priorite=$('f-priorite').value;
+    a.responsable=$('f-responsable').value.trim(); a.delai=$('f-delai').value; a.statut=$('f-statut').value;
+    a.avancement=parseInt($('f-avancement').value,10)||0; a.controle=$('f-controle').value.trim();
+    a.efficacite=$('f-efficacite').value.trim(); a.observation=$('f-observation').value.trim();
+    if(!editingId) actions.push(a);
+    $('btn-save').textContent='Enregistrement…';
+    try{ await saveAction(a); await saveIndex(); }catch(e){ console.error(e); }
+    $('btn-save').textContent='Enregistrer';
+    closeModal(); renderTracker();
+  });
+
+  $('btn-delete').addEventListener('click', async ()=>{
+    if(!editingId) return;
+    if(!confirm('Supprimer cette action ?')) return;
+    actions = actions.filter(x=>x.id!==editingId);
+    try{ await deleteAction(editingId); await saveIndex(); }catch(e){ console.error(e); }
+    closeModal(); renderTracker();
+  });
+
+  // ---- Dashboard ----
+  function renderDashboard(){
+    renderStatsInto('dash-stats', actions);
+    const statuts = ['A faire','En cours','Termine','Efficacite verifiee'];
+    const counts = statuts.map(s=> actions.filter(a=>a.statut===s).length);
+    const total = counts.reduce((a,b)=>a+b,0) || 1;
+    let acc=0;
+    const segs = statuts.map((s,i)=>{
+      const pct = counts[i]/total*100;
+      const seg = `${STATUT_COLOR[s]} ${acc}% ${acc+pct}%`;
+      acc += pct;
+      return seg;
+    });
+    $('donut').style.background = counts.reduce((a,b)=>a+b,0)===0
+      ? 'conic-gradient(#D6D9D0 0% 100%)'
+      : `conic-gradient(${segs.join(',')})`;
+    $('donut-legend').innerHTML = statuts.map((s,i)=>`
+      <div class="legend-item"><span class="legend-dot" style="background:${STATUT_COLOR[s]};"></span>${STATUT_LABEL[s]} — ${counts[i]}</div>
+    `).join('');
+
+    const prios = ['A','B','C'];
+    const pcounts = prios.map(p=> actions.filter(a=>a.priorite===p).length);
+    const pmax = Math.max(...pcounts, 1);
+    $('bars').innerHTML = prios.map((p,i)=>`
+      <div class="bar-row">
+        <div class="bar-label"><span>Priorité ${p}</span><span class="mono">${pcounts[i]}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(pcounts[i]/pmax*100)}%;background:${PRIO_COLOR[p]};"></div></div>
+      </div>
+    `).join('');
+
+    const overdue = actions.filter(isOverdue).sort((a,b)=>(a.delai||'').localeCompare(b.delai||''));
+    $('overdue-list').innerHTML = overdue.length ? overdue.map(a=>{
+      const days = Math.round((new Date(todayISO()) - new Date(a.delai)) / 86400000);
+      return `<div class="overdue-item clickable" data-id="${a.id}"><span class="name">N° ${escapeHtml(a.numero)} — ${escapeHtml(a.constat||'')}</span><span class="days">${days} j de retard</span></div>`;
+    }).join('') : '<div class="empty-state">Aucune action en retard. 👍</div>';
+    document.querySelectorAll('#overdue-list .overdue-item').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        document.querySelector('.tab-btn[data-tab="tracker"]').click();
+        openModal(el.dataset.id);
+      });
+    });
+  }
+
+  loadAll();
+})();
+</script>
